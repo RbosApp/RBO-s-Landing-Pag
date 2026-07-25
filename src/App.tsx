@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 
 type Language = 'en' | 'fr'
 
@@ -223,8 +223,6 @@ function App() {
   const [language, setLanguage] = useState<Language>('en')
   const [webModalOpen, setWebModalOpen] = useState(false)
   const [aiModalOpen, setAiModalOpen] = useState(false)
-  const [ugcVideoPlaying, setUgcVideoPlaying] = useState(false)
-  const ugcVideoRef = useRef<HTMLVideoElement>(null)
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -427,34 +425,17 @@ function App() {
               <p className="text-gray-400 text-sm mb-3">{t.services.ugc.description}</p>
               <div className="bg-slate-950 rounded-xl overflow-hidden relative">
                 <video
-                  ref={ugcVideoRef}
                   className="w-full h-full object-cover"
                   controls
+                  autoPlay
+                  loop
+                  muted
                   playsInline
-                  preload="metadata"
-                  poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Crect fill='%231e293b' width='1920' height='1080'/%3E%3Ctext x='960' y='540' text-anchor='middle' fill='%236366f1' font-size='48' font-family='sans-serif'%3EUGC Video Sample%3C/text%3E%3C/svg%3E"
-                  onPlay={() => setUgcVideoPlaying(true)}
-                  onPause={() => setUgcVideoPlaying(false)}
+                  preload="auto"
                 >
-                  <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4" />
+                  <source src="/videos/ugc.mp4" type="video/mp4" />
                   Your browser does not support the video tag.
                 </video>
-                {!ugcVideoPlaying && (
-                  <div 
-                    className="absolute inset-0 flex items-center justify-center cursor-pointer"
-                    onClick={() => {
-                      if (ugcVideoRef.current) {
-                        ugcVideoRef.current.play()
-                      }
-                    }}
-                  >
-                    <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border-2 border-white/40">
-                      <svg className="w-6 h-6 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M8 5v14l11-7z"/>
-                      </svg>
-                    </div>
-                  </div>
-                )}
               </div>
             </div>
 
@@ -516,7 +497,7 @@ function App() {
             muted
             playsInline
             preload="auto"
-            src="https://assets.mixkit.co/videos/preview/mixkit-software-developer-working-on-code-42898-large.mp4"
+            src="/videos/demo.mp4"
           >
             Your browser does not support the video tag.
           </video>
